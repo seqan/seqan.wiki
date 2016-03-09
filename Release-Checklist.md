@@ -1,0 +1,62 @@
+## Checklist  
+  * [ ] freeze the master-branch (forbid everyone from making changes)
+  * [ ] make sure that SEQAN_VERSION macros are correct (`include/seqan/version.h`)
+  * [ ] make sure that app versions are greater than the last packages on http://packages.seqan.de (set as SEQAN_APP_VERSION in each app's CMakeLists.txt)
+  * [ ] write the Changelog is up to date (@cpockrandt)
+  * [ ] Prepare library source tarballs
+  * [ ] Prepare binary tarballs for each app -- Linux
+  * [ ] Prepare binary tarballs for each app -- OS X (@rrahn)
+  * [ ] Prepare binary tarballs for each app -- FreeBSD (@h-2)
+  * [ ] Prepare binary tarballs for each app -- Win32/Win64 (@cpockrandt)
+  * [ ] Tag the release and publish on github
+  * [ ] upload tarballs to packages.seqan.de and update
+  * [ ] build dox for docs.seqan.de
+  * [ ] build manual for the seqan.readthedocs.org
+  * [ ] Tag KNIME builds on Jenkins for permanent versioning (@temehi)
+  * [ ] bump SEQAN_VERSION macros so the reflect the next release (`include/seqan/version.h`)
+  * [ ] bump app versions so that they reflect the next release / being in development
+  * [ ] unfreeze the master-branch
+  * [ ] write a release announcement for http://seqan.de
+  * [ ] send announcement to seqan-dev at lists.fu-berlin.de
+  * [ ] announce via seqan_lib twitter account
+
+## Changelog
+
+TODO
+
+## Release tarballs
+
+Please see the manual for instructions:
+http://seqan.readthedocs.org/en/master/Infrastructure/Manage/Releases.html
+
+A simple loop for the apps could look like this:
+```bash
+for APP in $(cd ../../seqan_local/apps/ && ls -d * | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++-4.9 -DSEQAN_OFFICIAL_PKGS=1; make -j 4; make package; done
+```
+
+## Tag release
+
+Locally do:
+
+```bash
+git tag -a seqan-v2.x.y
+```
+As text add
+```
+Release 2.x.y of the SeqAn library. See
+https://github.com/seqan/seqan/blob/master/CHANGELOG.rst
+for a full list of changes.
+```
+
+Then eplicity push the tag to upstream:
+```bash
+git push upstream seqan-v2.x.y
+```
+
+## Bumping app version
+
+This code snippet, run from inside the apps folder increases the last digit of each app's version string:
+```bash
+for f in $(find ./ -name CMakeLists.txt); do gawk -i inplace -F \" '$0 ~ "^set\\ \\(SEQAN_APP_VERSION" { split($2, num, "."); printf $1 "\"" num[1] "." num[2] "." num[3]+1 "\"" $3 "\n"; next };  { print $0 }' $f; done
+```
+You can easily move the `+1` to `num[2]` if you instead want to increase the second digit.
