@@ -1,22 +1,35 @@
-## Checklist  
+## Checklist
+
+### preparation
   * [ ] freeze the master-branch (forbid everyone from making changes)
   * [ ] make sure that SEQAN_VERSION macros are correct (`include/seqan/version.h`)
   * [ ] make sure that app versions are greater than the last packages on http://packages.seqan.de (set as SEQAN_APP_VERSION in each app's CMakeLists.txt)
   * [ ] write the Changelog is up to date (@cpockrandt)
+
+### build packages / tarballs
   * [ ] Prepare library source tarballs
   * [ ] Prepare binary tarballs for each app -- Linux
   * [ ] Prepare binary tarballs for each app -- OS X (@rrahn)
   * [ ] Prepare binary tarballs for each app -- FreeBSD (@h-2)
   * [ ] Prepare binary tarballs for each app -- Win32/Win64 (@cpockrandt)
-  * [ ] Tag the release and publish on github
+
+### tag the release
+  * [ ] Tag the release
+  * [ ] publish the release on github
+
+### update resource
   * [ ] upload tarballs to packages.seqan.de and update
   * [ ] build dox for docs.seqan.de
   * [ ] build manual for the seqan.readthedocs.org
   * [ ] Tag KNIME builds on Jenkins for permanent versioning (@temehi)
+
+### post-release version changes
   * [ ] bump SEQAN_VERSION macros so the reflect the next release (`include/seqan/version.h`)
   * [ ] bump app versions so that they reflect the next release / being in development
   * [ ] unfreeze the master-branch
-  * [ ] write a release announcement for http://seqan.de
+
+### announcements
+  * [ ] write a release announcement for http://www.seqan.de
   * [ ] send announcement to seqan-dev at lists.fu-berlin.de
   * [ ] announce via seqan_lib twitter account
 
@@ -52,6 +65,38 @@ Then eplicity push the tag to upstream:
 ```bash
 git push upstream seqan-v2.x.y
 ```
+
+## Publish the release on GitHub
+
+Go to https://github.com/seqan/seqan/tags and click "Add release notes" beside the new tag.
+
+As release title enter ``seqan-v2.x.y``
+
+As text enter
+```
+See https://github.com/seqan/seqan/blob/master/CHANGELOG.rst for a summary of changes.
+See http://packages.seqan.de for binary downloads of the applications.
+```
+
+Select the ``library source tarballs`` previously built, i.e. the zip/tar files that are less then 10MB big, and add them to the release (unfittingly called "Attach binaries" but that doesn't matter).
+
+Finally click "Publish release".
+
+## Updating http://packages.seqan.de
+
+TODO
+
+## Updating http://docs.seqan.de
+
+TODO
+
+## Updating http://seqan.readthedocs.org
+
+  1. Log into https://readthedocs.org
+  1. select SeqAn project
+  1. select Admin
+  1. select Versions
+  1. find the new tag and set the "active"-checkbox
 
 ## Bumping app version
 
