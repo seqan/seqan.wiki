@@ -42,9 +42,12 @@ TODO
 Please see the manual for instructions:
 http://seqan.readthedocs.org/en/master/Infrastructure/Manage/Releases.html
 
-A simple loop for the apps could look like this:
+You have to create the library package once (best do it on Linux).
+Then you have to create one package for every app on all supported platforms (linux/64, mac/64, freebsd/64, windows/64 and windows/32). On Linux, make sure that you have cmake-3.1 to get `.tar.xz` instead of `.tar.bz2`.
+
+A simple loop for making all the apps on unix could look like this:
 ```bash
-for APP in $(cd ../../seqan_local/apps/ && ls -d * | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++-4.9 -DSEQAN_OFFICIAL_PKGS=1; make -j 4; make package; done
+for APP in $(cd ../../seqan/apps/ && ls -d * | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++-4.9 -DSEQAN_OFFICIAL_PKGS=1; make -j 4; make package; done
 ```
 
 ## Tag release
@@ -84,7 +87,16 @@ Finally click "Publish release".
 
 ## Updating http://packages.seqan.de
 
-TODO
+First copy the package files that you created to ``/web/packages.seqan.de/htdocs`` (on any `imp.fu-berlin.de`). Assuming you have all the zipballs and tarballs in `/tmp/packages`, you can:
+```bash
+cd /web/packages.seqan.de/htdocs
+for APP in $(ls -d * | sed -e 's#\/##g'); do mv /tmp/packages/${APP}* ${APP}/; done
+```
+
+Next run the script that generates the static packages site. It can be found in every seqan-git-checkout:
+```bash
+python /your/seqan-git-checkout/util/bin/release_page.py -d /web/packages.seqan.de/htdocs/ -o /web/packages.seqan.de/htdocs/index.html
+```
 
 ## Updating http://docs.seqan.de
 
