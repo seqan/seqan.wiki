@@ -1,7 +1,20 @@
+OLD:
+
+| SEQAN MACRO        | SYSTEM MACRO
+|--------------------|------------------------------------
+|PLATFORM_WINDOWS    | 
+|PLATFORM_WINDOWS_VS | `_msc_ver`
+|PLATFORM_GCC        | `__gcc__` (also set by icc and clang on unix)
+|PLATFORM_GNU        | `__gcc__ && ! __ICC && ! __clang__`
+|PLATFORM_INTEL      | `__ICC` (not sed on windows because PLATFORM_WINDOWS_VS was checked before)
+|PLATFORM_CLANG      | `__clang__`  (not sed on windows because PLATFORM_WINDOWS_VS was checked before)
+
+NEW:
+
 | SEQAN MACRO      | SYSTEM MACRO
 |------------------|------------------------------------
-|PLATFORM_VS       | `_msc_ver`
-|PLATFORM_UNIX     | `__unix`
+|STL_VS            | `_msc_ver`
+|STL_GNU           | `__unix`
 |                  |
 |COMPILER_MSVC     | `_msc_ver && ! __ICC && ! __clang__`
 |COMPILER_GCC      | `__gcc__ && ! __ICC && ! __clang__`
