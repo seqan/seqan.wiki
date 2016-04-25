@@ -11,10 +11,12 @@ OLD:
 
 NEW:
 
+Before checking include `<cstddef>` and `<ciso646>`
+
 | SEQAN MACRO      | SYSTEM MACRO
 |------------------|------------------------------------
 |STL_VS            | `_msc_ver`
-|STL_GNU           | `__GLIBCXX__` include `<cstddef>`
+|STL_GNU           | `__GLIBCXX__`
 |STL_LLVM          | `_LIBCPP_VERSION`
 |                  |
 |COMPILER_MSVC     | `_msc_ver && ! __ICC && ! __clang__`
