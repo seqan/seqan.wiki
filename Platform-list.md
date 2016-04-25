@@ -22,5 +22,5 @@ NEW:
 |COMPILER_CLANG    | `__clang__`
 
 
-  * PLATFORM_MACROS are mutually exclusive
+  * STL_MACROS are mutually exclusive
   * COMPILER_MACROS are mutually exclusive
