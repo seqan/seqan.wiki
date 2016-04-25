@@ -14,7 +14,8 @@ NEW:
 | SEQAN MACRO      | SYSTEM MACRO
 |------------------|------------------------------------
 |STL_VS            | `_msc_ver`
-|STL_GNU           | `__unix`
+|STL_GNU           | `__GLIBCXX__` include `<cstddef>`
+|STL_LLVM          | `_LIBCPP_VERSION`
 |                  |
 |COMPILER_MSVC     | `_msc_ver && ! __ICC && ! __clang__`
 |COMPILER_GCC      | `__gcc__ && ! __ICC && ! __clang__`
