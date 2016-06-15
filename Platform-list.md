@@ -15,9 +15,9 @@ Before checking include `<cstddef>` and `<ciso646>`
 
 | SEQAN MACRO      | SYSTEM MACRO
 |------------------|------------------------------------
-|STL_VS            | `_msc_ver`
-|STL_GNU           | `__GLIBCXX__`
-|STL_LLVM          | `_LIBCPP_VERSION`
+|STDLIB_VS            | `_msc_ver`
+|STDLIB_GNU           | `__GLIBCXX__`
+|STDLIB_LLVM          | `_LIBCPP_VERSION`
 |                  |
 |COMPILER_MSVC     | `_msc_ver && ! __ICC && ! __clang__`
 |COMPILER_GCC      | `__gcc__ && ! __ICC && ! __clang__`
@@ -25,5 +25,5 @@ Before checking include `<cstddef>` and `<ciso646>`
 |COMPILER_CLANG    | `__clang__`
 
 
-  * STL_MACROS are mutually exclusive
+  * STDLIB_MACROS are mutually exclusive
   * COMPILER_MACROS are mutually exclusive
