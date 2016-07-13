@@ -106,7 +106,8 @@ for APP in $(ls -1 | sort -r | sed -e 's#\/##g'); do mv /tmp/packages/${APP}* ${
 
 Next run the script that generates the static packages site. It can be found in every seqan-git-checkout:
 ```bash
-python /your/seqan-git-checkout/util/bin/release_page.py -d /web/packages.seqan.de/htdocs/ -o /web/packages.seqan.de/htdocs/index.html
+git clone https://github.com/seqan/packages.seqan.de.git
+python /your/seqan-git-checkout/release_page.py -d /web/packages.seqan.de/htdocs/ -o /web/packages.seqan.de/htdocs/
 ```
 
 ## Updating http://docs.seqan.de
