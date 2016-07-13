@@ -48,12 +48,15 @@ Then you have to create one package for every app on all supported platforms (li
 A simple loop for making all the apps on unix could look like this:
 ```bash
 # regular build
-for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1; make -j 4; cpack -D CPACK_DEBIAN_PACKAGE_ARCHITECTURE=amd64 done
+rm -rf CMake*
+for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1; make -j 4; cpack -D CPACK_DEBIAN_PACKAGE_ARCHITECTURE=amd64; done
 
 # optimized build
+rm -rf CMake*
 for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1 -DSEQAN_ARCH_SSE4=1 ; make -j 4; cpack -D CPACK_DEBIAN_PACKAGE_ARCHITECTURE=amd64; done
 
 #32bit build
+rm -rf CMake*
 for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1 -DCMAKE_CXX_FLAGS=-m32 ; make -j 4; cpack -D CPACK_DEBIAN_PACKAGE_ARCHITECTURE=amd64; done
 
 ```
@@ -98,7 +101,7 @@ Finally click "Publish release".
 First copy the package files that you created to ``/web/packages.seqan.de/htdocs`` (on any `imp.fu-berlin.de`). Assuming you have all the zipballs and tarballs in `/tmp/packages`, you can:
 ```bash
 cd /web/packages.seqan.de/htdocs
-for APP in $(ls -d * | sed -e 's#\/##g'); do mv /tmp/packages/${APP}* ${APP}/; done
+for APP in $(ls -1 | sort -r | sed -e 's#\/##g'); do mv /tmp/packages/${APP}* ${APP}/; done
 ```
 
 Next run the script that generates the static packages site. It can be found in every seqan-git-checkout:
