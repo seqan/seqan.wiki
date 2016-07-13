@@ -47,7 +47,15 @@ Then you have to create one package for every app on all supported platforms (li
 
 A simple loop for making all the apps on unix could look like this:
 ```bash
-for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=/usr/bin/g++-4.9 -DSEQAN_OFFICIAL_PKGS=1; make -j 4; make package; done
+# regular build
+for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1; make -j 4; make package; done
+
+# optimized build
+for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1 -DSEQAN_ARCH_SSE4=1 ; make -j 4; make package; done
+
+#32bit build
+for APP in $(cd ../../seqan/apps/ && ls -d */ | sed -e 's#\/##g'); do cmake ../../seqan -DSEQAN_BUILD_SYSTEM=APP:$APP -DCMAKE_CXX_COMPILER=g++49 -DSEQAN_STATIC_APPS=1 -DCMAKE_CXX_FLAGS=-m32 ; make -j 4; make package; done
+
 ```
 
 ## Tag release
