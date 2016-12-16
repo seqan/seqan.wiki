@@ -26,6 +26,7 @@
 ### post-release version changes
   * [ ] bump SEQAN_VERSION macros so the reflect the next release (`include/seqan/version.h`)
   * [ ] bump app versions so that they reflect the next release / being in development
+  * [ ] update seqan and app versions in the resource.txt file on the server in Tuebingen
   * [ ] unfreeze the master-branch
 
 ### announcements
@@ -129,3 +130,29 @@ This code snippet, run from inside the apps folder increases the last digit of e
 for f in $(find ./ -name CMakeLists.txt); do gawk -i inplace -F \" '$0 ~ "^set\\ \\(SEQAN_APP_VERSION" { split($2, num, "."); printf $1 "\"" num[1] "." num[2] "." num[3]+1 "\"" $3 "\n"; next };  { print $0 }' $f; done
 ```
 You can easily move the `+1` to `num[2]` if you instead want to increase the second digit.
+
+## Collecting app version in a resource.txt file
+
+Paste code snippet into a exeecutable, run from inside the seqan folder to collect versions in a new file calles resources.txt:
+```bash
+if [ "$#" -ne 1 ]; then
+    echo "[INPUT ERROR] Please specify the current library release (e.g. 2.3.0) as the 2nd command line argument!"
+    return
+fi
+
+# pass current library release as command line argument
+CURRENT_RELEASE=$1
+echo seqan'\t'$CURRENT_RELEASE > resources.txt
+
+# get app version from CMakeList.txt in each app folder
+for APP_DIR in $(ls -d apps/*/)
+do
+  VERSION=$(awk 'match($0, /SEQAN_APP_VERSION "(.*)"/, v) {print v[1]}' $APP_DIR/CMakeLists.txt)
+
+  for APP in $(awk 'match($0, /add_executable \((.*) /, v) {print v[1]}' $APP_DIR/CMakeLists.txt)
+  do
+    echo $APP'\t'$VERSION >> resources.txt
+  done
+done
+
+```
