@@ -133,8 +133,10 @@ You can easily move the `+1` to `num[2]` if you instead want to increase the sec
 
 ## Collecting app version in a resource.txt file
 
-Paste code snippet into a exeecutable, run from inside the seqan folder to collect versions in a new file calles resources.txt:
+Paste code snippet into a exeecutable, run from inside the seqan root folder to collect versions in a new file calles resources.txt:
 ```bash
+#!/bin/sh
+
 if [ "$#" -ne 1 ]; then
     echo "[INPUT ERROR] Please specify the current library release (e.g. 2.3.0) as the 2nd command line argument!"
     return
@@ -149,7 +151,7 @@ for APP_DIR in $(ls -d apps/*/)
 do
   VERSION=$(awk 'match($0, /SEQAN_APP_VERSION "(.*)"/, v) {print v[1]}' $APP_DIR/CMakeLists.txt)
 
-  for APP in $(awk 'match($0, /add_executable \((.*) /, v) {print v[1]}' $APP_DIR/CMakeLists.txt)
+  for APP in $(awk 'match($0, /add_executable\s*\(([^ ]+)/, v) {print v[1]}' $APP_DIR/CMakeLists.txt)
   do
     echo $APP'\t'$VERSION >> resources.txt
   done
