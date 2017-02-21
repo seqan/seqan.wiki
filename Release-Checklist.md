@@ -8,7 +8,7 @@
 
 ### build packages / tarballs
   * [ ] Prepare library source tarballs
-  * [ ] Prepare binary tarballs for each app -- Linux
+  * [ ] Prepare binary tarballs for each app -- Linux (@marehr)
   * [ ] Prepare binary tarballs for each app -- OS X (@rrahn)
   * [ ] Prepare binary tarballs for each app -- FreeBSD (@h-2)
   * [ ] Prepare binary tarballs for each app -- Win32/Win64 (@cpockrandt)
