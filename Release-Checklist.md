@@ -34,6 +34,16 @@
   * [ ] send announcement to seqan-dev at lists.fu-berlin.de
   * [ ] announce via seqan_lib twitter account
 
+### Update upstream packages
+  * [ ] macports
+  * [ ] homebrew
+  * [ ] debian
+  * [ ] fedora
+  * [ ] gentoo
+  * [ ] ubuntu
+  * [ ] openBSD  
+  * [ ] freeBSD
+
 ## Changelog
 
 TODO
@@ -113,7 +123,19 @@ python /your/seqan-git-checkout/release_page.py -d /web/packages.seqan.de/htdocs
 
 ## Updating http://docs.seqan.de
 
-TODO
+```bash
+cd /web/docs.seqan.de/htdocs
+```
+
+Edit the index.html by adding a new link with `2.x.y`.
+
+```bash
+mkdir -p /web/docs.seqan.de/htdocs/seqan/2.x.y
+```
+Copy the dox files from the directory where you built the `SEQAN_LIBRARY_RELEASE`.
+```bash
+cp -r /path/to/seqan-2.x.y-package/dox/html/* /web/docs.seqan.de/htdocs/seqan/2.x.y/
+```
 
 ## Updating http://seqan.readthedocs.org
 
