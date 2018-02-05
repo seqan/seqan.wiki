@@ -178,9 +178,9 @@ do
     echo $APP'\t'$VERSION >> resources.txt
   done
 done
+```
 
 Add external apps manually to resources.txt (tab separated file):
 * lambda_indexer 1.0.2
 
 Send resources.txt to the server in Tuebingen. Current person responsible: Timo Sachsenberg [sachsenbergATgmail.com]
-```
