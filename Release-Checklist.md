@@ -153,9 +153,9 @@ for f in $(find ./ -name CMakeLists.txt); do gawk -i inplace -F \" '$0 ~ "^set\\
 ```
 You can easily move the `+1` to `num[2]` if you instead want to increase the second digit.
 
-## Collecting app version in a resource.txt file
+## Collecting internal app version in a resource.txt file
 
-Paste code snippet into a exeecutable, run from inside the seqan root folder to collect versions in a new file calles resources.txt:
+Paste code snippet into a executable, run from inside the seqan root folder to collect versions in a new file called resources.txt:
 ```bash
 #!/bin/sh
 
@@ -179,4 +179,8 @@ do
   done
 done
 
+Add external apps manually to resources.txt (tab separated file):
+* lambda_indexer 1.0.2
+
+Send resources.txt to the server in Tuebingen. Current person responsible: Timo Sachsenberg [sachsenbergATgmail.com]
 ```
